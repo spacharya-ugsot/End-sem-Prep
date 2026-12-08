@@ -1,7 +1,8 @@
-# Only publish the student-facing file and the screenshots it uses.
-# Answers, solutions and the full README stay local.
+# Only publish the student-facing files, README, and the screenshots they use.
+# Answers and solutions stay local.
 /*
 !/.gitignore
+!/README.md
 !/practice-questions.md
 !/index.html
 !/screenshots/
