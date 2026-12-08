@@ -1,12 +1,5 @@
 # End-Semester Practice Questions
 
-Practice questions in the same format as the end-semester exam. New questions will be added here regularly, so check back.
-
-> **General rules (unless a question says otherwise)**
-> * Write the HTML in `index.html`.
-> * Use the class names, ids and texts **exactly** as given, including capital letters.
-> * The screenshot under each question shows the **expected output**.
-
 ---
 
 ## Q1. Mid-Semester Marks Report (Table)
