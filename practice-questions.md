@@ -180,3 +180,86 @@ Your college is organising a **Tech Fest**. Build the registration page using th
 
 ### Expected Output
 ![Q6 output](screenshots/q06.png)
+
+---
+
+## Q7. Article Card (Box Model & Display Types)
+
+### Problem
+Create an **article card** with tags and a button. Use the **box model** and **display types** to control the size and layout. Do **not** use Flexbox or Grid.
+
+### Part 1: HTML
+Set the page title to **Article Card**. Add a `div` with the class `card` containing, in this order:
+1. a level-2 heading **Learning CSS**
+2. a paragraph **CSS controls how every element on a web page looks.**
+3. three `span` elements with the class `tag`: **HTML**, **CSS**, **Design**
+4. a paragraph with the class `draft`: **Draft: not published yet**
+5. a paragraph with the class `secret`: **Admin note**
+6. a link (to `#`) with the class `read-more`: **Read More**
+
+### Part 2: CSS
+1. **Sizing:** using the **universal selector**, make sure padding and borders **never make any element bigger** than the width or height it was given.
+2. **Page:** give the `body` the background colour `#F3F4F6`.
+3. **Card:** `400px` wide (this must be its **total** visible width, including border), **24px** padding, a **4px solid** `#1F2937` border, a white background, **40px** margin on top and bottom and **centred horizontally**.
+4. **Tags:** must stay **side by side on the same line** but still accept vertical padding and margin like a box. Give them **6px** padding top/bottom and **12px** left/right, **8px** space on the right, background `#E0E7FF` and a border radius of `12px`.
+5. **Draft:** must be **invisible but still keep its space** on the page.
+6. **Secret:** must be **completely hidden** and take **no space**.
+7. **Read More:** must behave as a **block** on its own line, **150px** wide, **10px** padding, centred text, background `#2563EB`, white text and **no underline**.
+
+### Expected Output
+*(Notice the empty gap above the button: that is the invisible `.draft` paragraph. The `.secret` paragraph leaves no gap.)*
+
+![Q7 output](screenshots/q07.png)
+
+---
+
+## Q8. Product Card with Badges (position: relative & absolute)
+
+### Problem
+An online store shows each product in a card. A **SALE** badge sits on the **top-left** corner of the image and a **heart** icon sits on the **top-right**. Place them using **positioning**.
+
+### Part 1: HTML
+Set the page title to **Product Card**. Add a `div` with the class `product-card` containing, in this order:
+1. an image with the source `https://placehold.co/260x160?text=Headphones` and the alt text **Wireless headphones**
+2. a level-3 heading **Wireless Headphones**
+3. a paragraph with the class `price`: **Rs. 1,999**
+4. a `span` with the class `badge`: **SALE**
+5. a `span` with the class `wishlist` containing the heart symbol `&#9829;`
+
+### Part 2: CSS
+1. **Card:** make `.product-card` the **reference point** for its absolutely positioned children. It is **280px** wide **in total** (padding included), with **10px** padding, **30px** margin and a `1px solid #D1D5DB` border. Make the image inside the card a **block** element.
+2. **Badge:** take `.badge` **out of the normal flow** and place it **20px** from the **top** and **20px** from the **left** of the card. Padding `4px 10px`, background `#DC2626`, white text.
+3. **Wishlist:** take `.wishlist` **out of the normal flow** and place it **20px** from the **top** and **20px** from the **right** of the card. Colour `#DC2626`, font size `24px`.
+4. **Price:** move `.price` **20px to the right of its normal position**, **without** taking it out of the normal flow. Colour `#16A34A`, bold.
+
+### Expected Output
+![Q8 output](screenshots/q08.png)
+
+---
+
+## Q9. Blog with Fixed Header & Help Button (position: fixed)
+
+### Problem
+A blog page has a **header that stays at the top** and a round **Help** button that stays in the **bottom-right corner**, even when the user scrolls down a long page.
+
+### Part 1: HTML
+Set the page title to **My Blog**. Inside the body add:
+1. a `header` with the class `site-header` and the text **My Blog**
+2. a `main` element containing **six** posts. Each post is a level-2 heading (**Post 1** … **Post 6**) followed by a paragraph of any long text, so that the page **scrolls**.
+3. a `button` with the class `help-btn` and the text **Help**
+
+### Part 2: CSS
+1. Make padding and borders **never** increase an element's size.
+2. **Body:** remove its default margin.
+3. **Header:** must **stay fixed at the top-left** of the browser window while scrolling and stretch across the **full width**. Height `60px`, **20px** padding left and right, text **vertically centred** using `line-height`, background `#111827`, white text, font size `22px`.
+4. **Content:** because the fixed header no longer takes space, the first post would hide behind it. Add **60px** of **padding at the top of the body** to fix this. Give `main` **20px** padding left and right.
+5. **Help button:** must **stay fixed 20px from the bottom and 20px from the right** of the window. It is a **60px × 60px circle**, background `#F59E0B`, white text and **no border**.
+
+### Expected Output
+**At the top of the page:**
+
+![Q9 output at top](screenshots/q09-top.png)
+
+**After scrolling down:** the header and the Help button have not moved.
+
+![Q9 output after scrolling](screenshots/q09-scrolled.png)
