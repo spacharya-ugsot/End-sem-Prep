@@ -263,3 +263,226 @@ Set the page title to **My Blog**. Inside the body add:
 **After scrolling down:** the header and the Help button have not moved.
 
 ![Q9 output after scrolling](screenshots/q09-scrolled.png)
+
+---
+
+## Q10. Stacked Cards (z-index)
+
+### Problem
+Three overlapping cards **A**, **B** and **C** are written in that order in the HTML. By default, the last one (C) would appear **on top**. Use **`z-index`** to **reverse** the stacking order **without changing the HTML**.
+
+### Part 1: HTML
+Set the page title to **Stacked Cards**. Add a `div` with the class `stage` containing three `div` elements, in this order. Each has the class `card` plus its own class:
+
+| Classes | Text |
+|---|---|
+| `card card-a` | A |
+| `card card-b` | B |
+| `card card-c` | C |
+
+### Part 2: CSS
+1. **Stage:** make it the **reference point** for the cards. `400px` wide, `320px` tall, `30px` margin, `2px dashed #9CA3AF` border.
+2. **Cards (`.card`):** take them **out of the normal flow**. Each is **150px × 150px in total** (padding included), white text, font size `32px`. Show the letter in the **bottom-right corner** using `padding: 100px 12px 0 0` and **right-aligned** text.
+3. **Positions and colours:**
+
+| Card | top | left | Background |
+|---|---|---|---|
+| `.card-a` | 20px | 20px | `blue` |
+| `.card-b` | 80px | 100px | `green` |
+| `.card-c` | 140px | 180px | `red` |
+
+4. **Stacking:** **A** must be on **top**, **B** in the **middle** and **C** at the **bottom**.
+5. **Hover:** while the mouse is over **C**, it must jump to the **very front** (above A and B).
+
+### Expected Output
+![Q10 output](screenshots/q10.png)
+
+---
+
+## Q11. Chat Message Bar (Flexbox: justify-content & align-items)
+
+### Problem
+You are building the **message bar** at the bottom of a chat app. It has three parts side by side: an **avatar** at the **left edge**, a **Send** button at the **right edge** and a **message box** in between, with **equal space** on both sides of the message box. All three parts are **centred vertically** in the bar. Build it with **Flexbox**.
+
+### Part 1: HTML
+Set the page title to **Chat Bar**. Add a `div` with the class `chat-bar` containing three `div` elements, in this order:
+
+| Class | Text |
+|---|---|
+| `avatar` | A |
+| `message-box` | Type a message... |
+| `send-btn` | Send |
+
+### Part 2: The bar (`.chat-bar`)
+* Lay out the three parts **in a row** using Flexbox (set the direction explicitly).
+* Place the first part at the **left edge** and the last part at the **right edge**, with the free space shared **equally between** the parts.
+* **Centre** the parts **vertically** inside the bar.
+* Width `760px`, height `70px`, **12px** padding left and right, background `#E5E7EB`.
+
+### Part 3: The parts
+* `.avatar`: a **50px circle**, background `#7C3AED`, white text centred horizontally and vertically (use `line-height`).
+* `.message-box`: `560px` wide and `40px` tall, padding `0 16px`, `line-height` `40px`, white background, border radius `20px`, text colour `#6B7280`.
+* `.send-btn`: `90px` wide and `40px` tall, centred text (use `line-height` for vertical centring), background `#10B981`, white text, border radius `20px`.
+
+### Expected Output
+![Q11 output](screenshots/q11.png)
+
+---
+
+## Q12. Course Cards that Wrap (flex-wrap, justify-content, flex-direction)
+
+### Problem
+Show five **course cards** side by side. When there is no more space in a row, the remaining cards must **move to the next line** and be **centred**. Inside each card, the course name sits at the **top** and the price at the **bottom**.
+
+### Part 1: HTML
+Set the page title to **Our Courses**. Add a `section` with the class `course-list` containing five `div` elements with the class `course-card`. Each card has a level-3 heading (the course name) and a paragraph with the class `price`:
+
+| Course | Price |
+|---|---|
+| HTML Basics | Free |
+| CSS Mastery | Rs. 499 |
+| JavaScript | Rs. 999 |
+| React | Rs. 1,499 |
+| Node.js | Rs. 1,299 |
+
+### Part 2: CSS
+1. Make padding and borders **never** increase an element's size.
+2. **`.course-list`:**
+   * a **flex** container that places items **in a row**
+   * items **wrap onto new lines** when they do not fit
+   * items are **centred horizontally** on every line
+   * **20px** gap between cards and **20px** padding
+3. **`.course-card`:**
+   * `220px` wide and `140px` tall, `16px` padding, `1px solid #D1D5DB` border, `8px` border radius
+   * make each card **itself a flex container** that stacks its content **vertically (top to bottom)**, with the heading pushed to the **top** and the price pushed to the **bottom** (all free space **between** them)
+4. Remove the default margin of the heading and paragraph inside the cards.
+5. `.price`: colour `#2563EB`, bold.
+
+### Expected Output
+*(At about 800px wide: 3 cards in the first row, 2 centred cards in the second.)*
+
+![Q12 output](screenshots/q12.png)
+
+---
+
+## Q13. Responsive Pricing Plans (Flexbox + Media Query)
+
+### Problem
+Show three **pricing plans** in a row on wide screens. On tablets and phones (**768px wide or less**) the plans must **stack vertically** and be centred.
+
+### Part 1: HTML
+Set the page title to **Pricing Plans**. Add a `div` with the class `pricing` containing three `div` elements with the class `plan`. The **middle** one also has the class `featured`.
+
+| Plan (level-2 heading) | Paragraph(s) |
+|---|---|
+| Basic | Rs. 199 / month |
+| Pro *(featured)* | Rs. 499 / month, then a second paragraph **Most Popular** |
+| Premium | Rs. 999 / month |
+
+### Part 2: Default styles (outside any media query)
+1. Make padding and borders **never** increase an element's size.
+2. **`.pricing`:** a **flex** container. Distribute the plans so that the space **before, between and after** them is **equal**. **Centre** the plans **vertically** (the featured plan is taller, so the others should line up with its middle). `20px` padding, background `#F3F4F6`.
+3. **`.plan`:** `200px` wide, `180px` tall, `16px` padding, centred text, white background, `2px solid #D1D5DB` border.
+4. **`.featured`:** `240px` tall with border colour `#2563EB`.
+
+### Part 3: Mobile styles
+Add a media query for screens **768px wide or less** (use a **max-width** condition). Inside it:
+1. `.pricing`: stack the plans **vertically**, top to bottom, with a **16px** gap.
+2. `.plan`: width **90%**.
+
+> Think about it: after you change the direction to column, which axis does `align-items: center` now control?
+
+### Expected Output
+**Wider than 768px:**
+
+![Q13 desktop output](screenshots/q13-desktop.png)
+
+**768px or less:**
+
+![Q13 mobile output](screenshots/q13-mobile.png)
+
+---
+
+## Q14. Photo Grid with Spanning Tiles (CSS Grid)
+
+### Problem
+Build a **photo grid** of six tiles. Some tiles stretch across **two columns** or **two rows**. Use **CSS Grid** and place the tiles with **grid line numbers**.
+
+### Part 1: HTML
+Set the page title to **Photo Grid**. Add a `div` with the class `gallery` containing six `div` elements. Each has the class `item` plus its own class `item-1` … `item-6`, and shows its number (**1** … **6**) as text.
+
+### Part 2: CSS
+1. **`.gallery`:** a **grid** with **3 columns** of `200px` each and **3 rows** of `120px` each, with a **10px** gap.
+2. **`.item`:** background `#6366F1`, white text, font size `28px`, padding `10px`.
+3. **Placement** (use `grid-column` and `grid-row` with **line numbers**):
+
+| Tile | Placement | Background |
+|---|---|---|
+| `.item-1` | spans **columns 1 – 2** of the first row | `#2563EB` |
+| `.item-2` | sits in **column 3** and spans **rows 1 – 2** | `#DC2626` |
+| `.item-6` | spans **columns 2 – 3** of the last row | `#16A34A` |
+
+Tiles 3, 4 and 5 are placed automatically into the remaining cells.
+
+### Expected Output
+![Q14 output](screenshots/q14.png)
+
+---
+
+## Q15. Dashboard Page Layout (CSS Grid)
+
+### Problem
+Build the classic **dashboard layout**: a header across the top, a sidebar on the left, main content on the right and a footer across the bottom. The layout must fill **at least the full height** of the browser window. Use **CSS Grid**.
+
+### Part 1: HTML
+Set the page title to **Dashboard Layout**. Add a `div` with the class `page` containing, in this order: a `header` (**Header**), an `aside` (**Sidebar**), a `main` (**Main Content**) and a `footer` (**Footer**).
+
+### Part 2: CSS
+1. Remove the default margin of the `body`.
+2. **`.page`:**
+   * a **grid** with **2 columns**: the first is `200px`, the second takes **all remaining space** (use the `fr` unit)
+   * **3 rows**: `80px`, then **all remaining space**, then `60px`
+   * a **10px** gap
+   * a minimum height of the **full viewport height**
+3. **Placement** (use `grid-column` and `grid-row` with **line numbers**, not `grid-template-areas`):
+
+| Element | Columns | Row | Background | Text |
+|---|---|---|---|---|
+| `header` | 1 – 2 (full width) | 1 | `#1E3A8A` | white |
+| `aside` | 1 | 2 | `#BFDBFE` | default |
+| `main` | 2 | 2 | `#F3F4F6` | default |
+| `footer` | 1 – 2 (full width) | 3 | `#374151` | white |
+
+4. Give `header`, `aside`, `main` and `footer` **16px** padding.
+
+### Expected Output
+![Q15 output](screenshots/q15.png)
+
+---
+
+## Q16. Hover Button & Sliding Box (Transition & Animation)
+
+### Problem
+Create a button that **smoothly** changes colour and grows when hovered, and an orange box that **keeps sliding left and right** inside a track.
+
+### Part 1: HTML
+Set the page title to **Motion Demo**. In the body, add:
+1. a `button` with the class `btn` and the text **Hover Me**
+2. a `div` with the class `track` containing an empty `div` with the class `box`
+
+### Part 2: Transition (`.btn`)
+1. Padding `12px 24px`, no border, border radius `6px`, background `#2563EB`, white text, font size `16px`.
+2. While hovered, the background changes to `#1E40AF` and the button **scales up to 1.1 times** its size.
+3. Both changes (background colour **and** transform) must happen **smoothly over 0.3 seconds** with the `ease` timing function, using **`transition`**.
+
+### Part 3: Animation (`.track` and `.box`)
+1. Give the `body` `30px` padding.
+2. `.track`: `500px` wide, `80px` tall, `40px` top margin, `10px` padding, `2px solid #D1D5DB` border.
+3. `.box`: `60px × 60px`, background `#F59E0B`.
+4. Create a keyframe animation named **`slide`** that moves the box along the **x-axis** from `0` to `400px`, using **`transform: translateX()`** (do not animate `left` or `margin`).
+5. Apply it to `.box`: duration **2s**, timing **ease-in-out**, repeating **forever**, and **reversing direction** on every other cycle (so it slides back instead of jumping back).
+
+### Expected Output
+*(The screenshot is a single frame: the orange box keeps sliding between the left and right side of the track.)*
+
+![Q16 output](screenshots/q16.png)
