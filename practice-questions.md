@@ -486,3 +486,130 @@ Set the page title to **Motion Demo**. In the body, add:
 *(The screenshot is a single frame: the orange box keeps sliding between the left and right side of the track.)*
 
 ![Q16 output](screenshots/q16.png)
+
+---
+
+> **Rules for Q17 – Q20 (Tailwind CSS):**
+> * Load Tailwind CSS from its CDN (`https://cdn.tailwindcss.com`) in the head of the page.
+> * Do **not** write any custom CSS (no style block, no `style` attribute) and do **not** write any JavaScript.
+> * All sizes, spacing values and colour shades refer to Tailwind's **default scales**. Work out the correct utility class for each one yourself.
+
+---
+
+## Q17. Course Hero Banner (Tailwind CSS)
+
+### Problem
+Build the **hero banner** at the top of a coding bootcamp's website, using **only Tailwind CSS utility classes**.
+
+### Task
+1. Set the page title to **CodeCamp**.
+2. Add a `section` with the id `hero`. Style it with:
+   * an indigo background of shade **600** and white text
+   * centre-aligned text
+   * vertical padding of **20** and horizontal padding of **6**
+3. Inside it, add:
+   * an `h1` with the id `hero-title` and the text **Learn to Code in 12 Weeks**, with font size **4xl** and bold weight
+   * a `p` with the id `hero-text` and the text **Live classes, real projects and mentor support.**, with a top margin of **4**, font size **lg** and indigo text of shade **100**
+   * a `div` with a top margin of **8** containing two links (pointing to `#`):
+4. The first link has the id `enroll-btn` and the text **Enroll Now**. Style it with:
+   * a white background, indigo text of shade **600** and **semibold** weight
+   * horizontal padding of **6** and vertical padding of **3**
+   * **fully** rounded corners
+   * an indigo background of shade **100** **only while hovered**
+5. The second link has the id `syllabus-btn` and the text **View Syllabus**. Style it with:
+   * a (default-width) **white** border
+   * horizontal padding of **6**, vertical padding of **3**, **fully** rounded corners and a left margin of **4**
+   * **only while hovered**: a white background and indigo text of shade **600**
+
+### Expected Output
+![Q17 output](screenshots/q17.png)
+
+---
+
+## Q18. Responsive Product Grid (Tailwind CSS)
+
+### Problem
+An online gadget store wants a **product grid** that shows **1 column on phones**, **2 columns on small screens** and **3 columns on large screens**. Build it using **only Tailwind CSS utility classes**.
+
+### Task
+1. Set the page title to **Gadget Store**.
+2. Add a `div` with the id `product-grid`. Style it with:
+   * a **grid** layout with **1 column** by default, **2 columns** from the **small (sm)** breakpoint and **3 columns** from the **large (lg)** breakpoint
+   * a gap of **6**, padding of **8** on all sides and a gray background of shade **100**
+3. Inside it, add exactly **three** `div` elements with the class `product-card`. Style each with a white background, **lg** rounded corners, a **medium (md)** shadow and **hidden overflow** (so the image corners are rounded too).
+4. Each card contains:
+   * an `img` that takes the **full width** of the card, has a height of **40** and **covers** its box without stretching (object-fit)
+   * a `div` with padding of **4** containing:
+     * an `h3` with the product name, font size **lg** and **semibold** weight
+     * a `p` with the price, green text of shade **600**, bold, top margin of **1**
+     * a `button` **Add to Cart**: **full width**, top margin of **4**, gray background of shade **800**, white text, vertical padding of **2**, default rounded corners, and a gray background of shade **900** **only while hovered**
+
+| Card | Image `src` | Alt / Name | Price |
+|---|---|---|---|
+| 1 | `https://placehold.co/400x200?text=Smart+Watch` | Smart Watch | Rs. 2,499 |
+| 2 | `https://placehold.co/400x200?text=Earbuds` | Earbuds | Rs. 1,299 |
+| 3 | `https://placehold.co/400x200?text=Power+Bank` | Power Bank | Rs. 999 |
+
+### Expected Output
+**Large screens (lg and up):**
+
+![Q18 large screen output](screenshots/q18-desktop.png)
+
+**Small screens (sm to below lg):**
+
+![Q18 small screen output](screenshots/q18-tablet.png)
+
+---
+
+## Q19. Student Login Card (Tailwind CSS)
+
+### Problem
+Build a **login card** that sits in the **exact centre** of the screen, using **only Tailwind CSS utility classes**. Input fields must show a blue **ring** when they are focused.
+
+### Task
+1. Set the page title to **Student Login**. Give the `body` a gray background of shade **100**.
+2. Add a `div` with the id `login-wrapper` that is a **flex** container, centres its content **horizontally and vertically**, and has a minimum height of the **full screen**.
+3. Inside it, add a `form` with the id `login-form`, styled with a white background, padding of **8**, **xl** rounded corners, a **lg** shadow and a width of **80**.
+4. Inside the form, add:
+   * an `h2` **Student Login** with font size **2xl**, bold weight, centred text and a bottom margin of **6**
+   * a label **Username** linked to a text input with the id `username`
+   * a label **Password** linked to a password input with the id `password`
+   * a submit button with the id `login-button` and the text **Login**
+5. Style **both labels** as **block** elements with font size **sm**, **medium** weight, gray text of shade **700** and a bottom margin of **1**.
+6. Style **both inputs** with:
+   * **full width**, a border with gray colour of shade **300**, **md** rounded corners
+   * horizontal padding of **3** and vertical padding of **2**
+   * a bottom margin of **4** (username) and **6** (password)
+   * **only while focused**: no outline, a ring of width **2** and a blue ring colour of shade **500**
+7. Style the button with **full width**, a green background of shade **600**, white text, vertical padding of **2**, **md** rounded corners and a green background of shade **700** **only while hovered**.
+
+### Expected Output
+![Q19 output](screenshots/q19.png)
+
+---
+
+## Q20. Responsive Footer (Tailwind CSS)
+
+### Problem
+Build a website **footer** whose brand name and links are **stacked** on phones but sit **side by side at opposite ends** from the **medium (md)** breakpoint upward. Use **only Tailwind CSS utility classes**.
+
+### Task
+1. Set the page title to **SkillUp Footer**.
+2. Add a `footer` with the id `site-footer`, styled with a gray background of shade **900**, gray text of shade **300** and padding of **8**.
+3. Inside it, add a `div` styled with:
+   * a **flex** layout that stacks items **vertically** by default and places them **in a row** from the **md** breakpoint
+   * from the **md** breakpoint only, items placed at **opposite ends**
+   * items **centred** on the cross axis at all screen sizes, and a gap of **4**
+4. Inside that `div`, add:
+   * a `p` with the id `footer-brand` and the text **SkillUp**, white, font size **xl**, bold
+   * a `ul` with the id `footer-links`, a **flex** layout with a gap of **6**, containing three list items, each with one link (to `#`): **Privacy**, **Terms**, **Support**. Each link turns **white only while hovered**.
+5. Below the `div` (still inside the footer), add a `p` with the id `copyright` and the text **© 2026 SkillUp. All rights reserved.**, with font size **sm**, centred text, a top margin of **6**, a top padding of **4**, and a **top border** with gray colour of shade **700**.
+
+### Expected Output
+**md and wider:**
+
+![Q20 desktop output](screenshots/q20-desktop.png)
+
+**Below md:**
+
+![Q20 mobile output](screenshots/q20-mobile.png)
